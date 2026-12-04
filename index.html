@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Весела фізкультхвилинка з Ведмедиком Топою</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#8b6bff;
+  --accent2:#ff7eb3;
+  --ink:#2d2350;
+  --glass:rgba(255,255,255,.55);
+  --fur:#c07a48;
+  --fur-dark:#a3613a;
+  --fur-light:#f6d8b5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{
+  font-family:'Nunito',system-ui,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(135deg,#7fd1ff,#b9a7ff,#ffb3d9,#ffe29a);
+  background-size:300% 300%;
+  animation:bg 18s ease infinite;
+}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ---------- Декор ---------- */
+.sun{
+  position:fixed;top:-70px;right:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,#fff7b0 0%,#ffd54a 45%,#ffb020 100%);
+  box-shadow:0 0 80px rgba(255,200,60,.7);
+  transition:transform .8s cubic-bezier(.3,1.5,.5,1),filter .8s;
+  z-index:0;pointer-events:none;
+}
+.sun::before{
+  content:'';position:absolute;inset:-60px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,220,90,.45) 0 8deg,transparent 8deg 20deg);
+  mask:radial-gradient(circle,transparent 45%,#000 46%,transparent 72%);
+  -webkit-mask:radial-gradient(circle,transparent 45%,#000 46%,transparent 72%);
+  animation:spin 30s linear infinite;
+}
+body[data-ex="sun"] .sun{transform:scale(1.4);filter:brightness(1.1) drop-shadow(0 0 60px #ffd54a)}
+body[data-ex="sun"] .sun::before{animation-duration:6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.cloud{position:fixed;font-size:90px;opacity:.85;pointer-events:none;z-index:0;filter:drop-shadow(0 8px 10px rgba(90,60,160,.15));animation:drift linear infinite}
+.cloud.c1{top:12%;animation-duration:55s;animation-delay:-10s}
+.cloud.c2{top:55%;font-size:70px;animation-duration:70s;animation-delay:-40s}
+.cloud.c3{top:80%;font-size:110px;animation-duration:85s;animation-delay:-20s;opacity:.6}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+
+/* ---------- Розмітка ---------- */
+.app{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+h1{
+  font-size:clamp(1.6rem,4.2vw,2.7rem);font-weight:900;color:#fff;line-height:1.1;
+  text-shadow:0 3px 0 rgba(90,50,160,.25),0 10px 30px rgba(90,50,160,.25);
+}
+.subtitle{font-weight:700;color:#fff;opacity:.95;margin-top:4px;text-shadow:0 2px 8px rgba(80,40,140,.25)}
+.top-actions{display:flex;gap:10px;align-items:center}
+.pill{
+  border:none;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;color:var(--ink);
+  background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(80,40,140,.15);
+  transition:transform .2s;
+}
+.pill:hover{transform:translateY(-2px)}
+.stars.bump{animation:bump .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:34px;
+  box-shadow:0 20px 60px rgba(70,40,140,.18),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.stage{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:10px;padding:24px;overflow:hidden}
+
+/* ---------- Сцена з ведмедиком ---------- */
+.scene{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:450px;padding-top:96px}
+.halo{
+  position:absolute;bottom:30px;left:50%;width:330px;height:330px;margin-left:-165px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--accent));
+  opacity:.25;filter:blur(30px);animation:spin 8s linear infinite;transition:opacity .5s;
+}
+.scene.jump .halo,.scene.spin .halo,.scene.stretch .halo,.scene.happy .halo{opacity:.55;animation-duration:2.5s}
+
+.bubble{
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;
+  background:#fff;padding:14px 24px;border-radius:24px;max-width:92%;
+  font-weight:800;font-size:1.18rem;text-align:center;
+  box-shadow:0 10px 30px rgba(70,40,140,.18);
+}
+.bubble::after{content:'';position:absolute;bottom:-11px;left:50%;margin-left:-11px;border:11px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.pop{animation:bubblePop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes bubblePop{0%{transform:translateX(-50%) scale(.5);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+
+.bear-wrap{position:relative;z-index:2;transform-origin:50% 100%}
+.bear{width:230px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 12px 18px rgba(80,40,120,.25))}
+.shadow{position:relative;z-index:1;width:160px;height:24px;border-radius:50%;background:radial-gradient(rgba(60,30,90,.35),transparent 70%);margin-top:-12px}
+
+#armL{transform-origin:61px 136px;transform:rotate(25deg);transition:transform .4s}
+#armR{transform-origin:139px 136px;transform:rotate(-25deg);transition:transform .4s}
+#head{transform-origin:100px 125px}
+#eyes{transform-origin:100px 72px;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bunny{opacity:0;transform:translateY(18px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+#shades{opacity:0;transform:translateY(-20px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+#happyEyes{opacity:0}
+
+/* idle */
+.scene.idle .bear-wrap{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.scene.idle #armR{animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-112deg)}}
+
+/* ready */
+.scene.ready .bear-wrap{transform:scale(1.04,.95);transition:transform .3s}
+.scene.ready #armL{transform:rotate(45deg)}
+.scene.ready #armR{transform:rotate(-45deg)}
+
+/* зайчик */
+.scene.jump .bear-wrap{animation:hop .55s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes hop{
+  0%,100%{transform:translateY(0) scale(1.08,.92)}
+  15%{transform:translateY(-10px) scale(.95,1.06)}
+  50%{transform:translateY(-78px) scale(1,1)}
+  85%{transform:translateY(-10px) scale(.97,1.04)}
+}
+.scene.jump .shadow{animation:shadowHop .55s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes shadowHop{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.5);opacity:.45}}
+.scene.jump #armL{animation:flapL .55s ease-in-out infinite}
+.scene.jump #armR{animation:flapR .55s ease-in-out infinite}
+@keyframes flapL{0%,100%{transform:rotate(30deg)}50%{transform:rotate(135deg)}}
+@keyframes flapR{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-135deg)}}
+.scene.jump .bunny{opacity:1;transform:translateY(0)}
+.scene.jump #bunnyEars{animation:earWobble .55s ease-in-out infinite;transform-origin:100px 40px}
+@keyframes earWobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+
+/* млин */
+.scene.spin .bear-wrap{animation:sway 1s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.scene.spin #armL{animation:windL .85s linear infinite}
+.scene.spin #armR{animation:windR .85s linear infinite}
+@keyframes windL{from{transform:rotate(90deg)}to{transform:rotate(450deg)}}
+@keyframes windR{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
+.scene.spin #head{animation:headTilt 1s ease-in-out infinite}
+@keyframes headTilt{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+
+/* сонечко */
+.scene.stretch .bear-wrap{animation:reach 2.2s ease-in-out infinite}
+@keyframes reach{0%,100%{transform:scale(1,1)}50%{transform:translateY(-16px) scale(.96,1.09)}}
+.scene.stretch #armL{animation:reachL 2.2s ease-in-out infinite}
+.scene.stretch #armR{animation:reachR 2.2s ease-in-out infinite}
+@keyframes reachL{0%,100%{transform:rotate(135deg)}50%{transform:rotate(172deg)}}
+@keyframes reachR{0%,100%{transform:rotate(-135deg)}50%{transform:rotate(-172deg)}}
+.scene.stretch #shades{opacity:1;transform:translateY(0)}
+
+/* перемога */
+.scene.happy .bear-wrap{animation:hopSmall .6s ease-in-out infinite}
+@keyframes hopSmall{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px) rotate(3deg)}}
+.scene.happy #armL{animation:cheerL .3s ease-in-out infinite alternate}
+.scene.happy #armR{animation:cheerR .3s ease-in-out infinite alternate}
+@keyframes cheerL{from{transform:rotate(150deg)}to{transform:rotate(120deg)}}
+@keyframes cheerR{from{transform:rotate(-150deg)}to{transform:rotate(-120deg)}}
+.scene.happy #eyes{opacity:0}
+.scene.happy #happyEyes{opacity:1}
+
+/* ноти, що злітають */
+.note{position:absolute;bottom:160px;font-size:28px;z-index:3;pointer-events:none;animation:noteUp 2.6s ease-out forwards}
+@keyframes noteUp{
+  0%{transform:translate(0,0) scale(.4);opacity:0}
+  15%{opacity:1}
+  100%{transform:translate(var(--dx),-280px) scale(1.2) rotate(20deg);opacity:0}
+}
+
+/* ---------- Таймер ---------- */
+.side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:10px}
+.timer{position:relative;width:min(270px,70vw);aspect-ratio:1}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.track{stroke:rgba(255,255,255,.7);stroke-width:16;fill:none}
+.prog{stroke:url(#ringGrad);stroke-width:16;fill:none;stroke-linecap:round;stroke-dasharray:552.92;stroke-dashoffset:0;filter:drop-shadow(0 4px 10px rgba(80,40,160,.25))}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#timerNum{
+  font-size:92px;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#timerNum.urgent{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.18)}}
+.timer-label{font-weight:800;opacity:.6;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.chip{
+  font-weight:900;font-size:1.1rem;padding:10px 20px;border-radius:999px;color:#fff;text-align:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 8px 20px rgba(80,40,160,.25);
+}
+.btn-stop{
+  border:none;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;
+  padding:12px 28px;border-radius:999px;background:var(--ink);color:#fff;
+  box-shadow:0 8px 20px rgba(45,35,80,.3);transition:transform .2s;
+}
+.btn-stop:hover{transform:translateY(-2px)}
+.hint{font-weight:700;opacity:.65;text-align:center;font-size:.95rem}
+
+/* ---------- Відлік ---------- */
+.countdown{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;pointer-events:none;
+  font-size:clamp(90px,16vw,170px);font-weight:900;color:#fff;
+  text-shadow:0 6px 0 var(--accent),0 20px 50px rgba(70,40,140,.4);opacity:0;
+}
+.countdown.show{animation:cdPop .78s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes cdPop{
+  0%{transform:scale(2.4);opacity:0}
+  30%{transform:scale(1);opacity:1}
+  80%{transform:scale(1);opacity:1}
+  100%{transform:scale(.7);opacity:0}
+}
+
+/* ---------- Картки вправ ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.card{
+  --c1:#ff6fa8;--c2:#ffb36b;
+  position:relative;overflow:hidden;border:none;cursor:pointer;font:inherit;color:inherit;text-align:left;
+  display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:28px;
+  background:rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 12px 30px rgba(70,40,140,.15);
+  transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .25s;
+}
+.card[data-ex="mill"]{--c1:#2ec5e8;--c2:#7a6bff}
+.card[data-ex="sun"]{--c1:#ffb020;--c2:#ff6b6b}
+.card::before{
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+}
+.card>*{position:relative}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(70,40,140,.22)}
+.card:active{transform:translateY(-1px) scale(.98)}
+.card.active::before{opacity:.18}
+.card.active{box-shadow:0 0 0 3px var(--c1),0 18px 40px rgba(70,40,140,.22);background:#fff}
+.ico{
+  width:68px;height:68px;flex-shrink:0;border-radius:22px;display:grid;place-items:center;font-size:36px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:0 8px 18px rgba(70,40,140,.22),inset 0 2px 0 rgba(255,255,255,.4);
+  transition:transform .3s cubic-bezier(.3,1.8,.5,1);
+}
+.card:hover .ico{transform:rotate(-10deg) scale(1.1)}
+.card .t{font-weight:900;font-size:1.12rem;line-height:1.2}
+.card .d{font-weight:700;font-size:.88rem;opacity:.65;margin-top:3px}
+
+/* ---------- Модалка ---------- */
+.modal{
+  position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:rgba(45,35,80,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.modal-card{
+  width:min(440px,100%);text-align:center;padding:34px 26px 26px;border-radius:34px;background:#fff;
+  box-shadow:0 30px 80px rgba(45,35,80,.35);animation:modalIn .6s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes modalIn{from{transform:scale(.5) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.trophy{font-size:86px;line-height:1;animation:trophy 1.4s ease-in-out infinite}
+@keyframes trophy{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.1)}}
+.modal-card h2{font-size:2rem;font-weight:900;margin:10px 0 6px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal-card p{font-weight:700;opacity:.75}
+.star-row{font-size:30px;margin:14px 0 4px;letter-spacing:4px;word-break:break-all}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{
+  border:none;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;padding:13px 22px;border-radius:999px;
+  transition:transform .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 22px rgba(80,40,160,.3)}
+.btn.ghost{background:#f1edff;color:var(--ink)}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+footer{text-align:center;margin-top:22px;color:#fff;font-weight:700;opacity:.9;text-shadow:0 2px 8px rgba(80,40,140,.25)}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr;padding:18px}
+  .scene{min-height:400px}
+  .cards{grid-template-columns:1fr}
+  #timerNum{font-size:76px}
+}
+</style>
+</head>
+<body>
+
+<div class="sun"></div>
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+<div class="cloud c3">☁️</div>
+
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Весела фізкультхвилинка 🎵</h1>
+      <div class="subtitle">Обери вправу та рухайся разом із Ведмедиком Топою!</div>
+    </div>
+    <div class="top-actions">
+      <button class="pill" id="muteBtn" title="Музика">🔊 Музика</button>
+      <div class="pill stars" id="starsBadge">⭐ 0</div>
+    </div>
+  </header>
+
+  <main class="stage glass">
+    <section class="scene idle" id="scene">
+      <div class="halo"></div>
+      <div class="bubble pop" id="bubble">Привіт! Я Ведмедик Топа 🐻</div>
+
+      <div class="bear-wrap">
+        <svg class="bear" viewBox="0 -45 200 295" role="img" aria-label="Ведмедик-тренер">
+          <!-- ніжки -->
+          <g id="legL">
+            <rect x="70" y="195" width="26" height="38" rx="13" fill="var(--fur-dark)"/>
+            <ellipse cx="83" cy="233" rx="18" ry="10" fill="#8c5430"/>
+          </g>
+          <g id="legR">
+            <rect x="104" y="195" width="26" height="38" rx="13" fill="var(--fur-dark)"/>
+            <ellipse cx="117" cy="233" rx="18" ry="10" fill="#8c5430"/>
+          </g>
+          <!-- тулуб -->
+          <ellipse cx="100" cy="165" rx="52" ry="55" fill="var(--fur)"/>
+          <ellipse cx="100" cy="176" rx="32" ry="36" fill="var(--fur-light)"/>
+          <text x="100" y="186" text-anchor="middle" font-size="26">⚡</text>
+          <!-- лапки -->
+          <g id="armL">
+            <rect x="50" y="128" width="22" height="60" rx="11" fill="var(--fur-dark)"/>
+            <circle cx="61" cy="186" r="13" fill="#8c5430"/>
+          </g>
+          <g id="armR">
+            <rect x="128" y="128" width="22" height="60" rx="11" fill="var(--fur-dark)"/>
+            <circle cx="139" cy="186" r="13" fill="#8c5430"/>
+          </g>
+          <!-- голова -->
+          <g id="head">
+            <g id="bunnyEars" class="bunny">
+              <g transform="rotate(-14 82 20)">
+                <ellipse cx="82" cy="0" rx="12" ry="34" fill="#fff" stroke="#f0e4ff" stroke-width="2"/>
+                <ellipse cx="82" cy="4" rx="6" ry="23" fill="#ffb3c9"/>
+              </g>
+              <g transform="rotate(14 118 20)">
+                <ellipse cx="118" cy="0" rx="12" ry="34" fill="#fff" stroke="#f0e4ff" stroke-width="2"/>
+                <ellipse cx="118" cy="4" rx="6" ry="23" fill="#ffb3c9"/>
+              </g>
+            </g>
+            <circle cx="58" cy="44" r="20" fill="var(--fur)"/>
+            <circle cx="58" cy="44" r="10" fill="#f4a6a0"/>
+            <circle cx="142" cy="44" r="20" fill="var(--fur)"/>
+            <circle cx="142" cy="44" r="10" fill="#f4a6a0"/>
+            <circle cx="100" cy="80" r="52" fill="var(--fur)"/>
+            <path class="bunny" d="M50 58 Q100 14 150 58" stroke="#ff6fa8" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <ellipse cx="100" cy="99" rx="25" ry="18" fill="var(--fur-light)"/>
+            <ellipse cx="100" cy="90" rx="9" ry="6" fill="#3b2416"/>
+            <path d="M89 101 Q100 114 111 101" stroke="#3b2416" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <g id="eyes">
+              <circle cx="80" cy="72" r="7" fill="#2b1a10"/>
+              <circle cx="82.5" cy="69.5" r="2.5" fill="#fff"/>
+              <circle cx="120" cy="72" r="7" fill="#2b1a10"/>
+              <circle cx="122.5" cy="69.5" r="2.5" fill="#fff"/>
+            </g>
+            <g id="happyEyes">
+              <path d="M72 75 Q80 63 88 75" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M112 75 Q120 63 128 75" stroke="#2b1a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="69" cy="92" rx="9" ry="5" fill="#ff8fa3" opacity=".55"/>
+            <ellipse cx="131" cy="92" rx="9" ry="5" fill="#ff8fa3" opacity=".55"/>
+            <g id="shades">
+              <rect x="64" y="62" width="31" height="20" rx="9" fill="#1d1d2e"/>
+              <rect x="105" y="62" width="31" height="20" rx="9" fill="#1d1d2e"/>
+              <path d="M95 69 L105 69" stroke="#1d1d2e" stroke-width="4"/>
+              <path d="M70 67 L78 67" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+              <path d="M111 67 L119 67" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="shadow"></div>
+    </section>
+
+    <section class="side">
+      <div class="timer">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" style="stop-color:var(--accent)"/>
+              <stop offset="100%" style="stop-color:var(--accent2)"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="100" cy="100" r="88"/>
+          <circle class="prog" id="ring" cx="100" cy="100" r="88"/>
+        </svg>
+        <div class="timer-center">
+          <div id="timerNum">20</div>
+          <div class="timer-label">секунд</div>
+        </div>
+      </div>
+      <div class="chip" id="exName">Обери вправу 👇</div>
+      <button class="btn-stop" id="stopBtn" hidden>⏹ Зупинити</button>
+      <div class="hint" id="hint">🎧 Увімкни звук — буде весела музика!</div>
+    </section>
+
+    <div class="countdown" id="countdown"></div>
+  </main>
+
+  <nav class="cards">
+    <button class="card" data-ex="bunny">
+      <div class="ico">🐰</div>
+      <div><div class="t">Пострибай як зайчик</div><div class="d">Стриб-скок на місці!</div></div>
+    </button>
+    <button class="card" data-ex="mill">
+      <div class="ico">🌀</div>
+      <div><div class="t">Покрутися як млин</div><div class="d">Крути руками, як вітряк</div></div>
+    </button>
+    <button class="card" data-ex="sun">
+      <div class="ico">☀️</div>
+      <div><div class="t">Потягнися до сонечка</div><div class="d">Високо-високо, на носочках</div></div>
+    </button>
+  </nav>
+
+  <footer>Кожна вправа — 20 секунд. Збирай зірочки! ⭐</footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="trophy">🏆</div>
+    <h2>Молодчина!</h2>
+    <p id="modalText">Вправу виконано!</p>
+    <div class="star-row" id="starRow">⭐</div>
+    <p id="starCount">Зірочок зібрано: 1</p>
+    <div class="modal-actions">
+      <button class="btn primary" id="againBtn">🔁 Ще раз</button>
+      <button class="btn ghost" id="otherBtn">✨ Інша вправа</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const rand = (a, b) => a + Math.random() * (b - a);
+const DURATION = 20;
+const RING_C = 2 * Math.PI * 88;
+
+const EX = {
+  bunny: {
+    title: 'Пострибай як зайчик', emoji: '🐰', cls: 'jump', bpm: 140,
+    accent: '#ff5f9e', accent2: '#ffaa5c',
+    phrases: ['Стриб-скок, стриб-скок! 🐰', 'Вище, ще вище! ⬆️', 'Ніжки — як пружинки!', 'Ти справжній зайчик! 💖', 'Стрибаємо весело! 🥕', 'Ух, як високо! 🚀']
+  },
+  mill: {
+    title: 'Покрутися як млин', emoji: '🌀', cls: 'spin', bpm: 128,
+    accent: '#22bfe3', accent2: '#7a6bff',
+    phrases: ['Розводимо руки в сторони! 👐', 'Крутимо, як вітряк! 🌀', 'Швидше-швидше! 💨', 'А тепер ширше кола!', 'Ти — справжній млин! 🌾', 'Не зупиняйся! 💪']
+  },
+  sun: {
+    title: 'Потягнися до сонечка', emoji: '☀️', cls: 'stretch', bpm: 112,
+    accent: '#ffa412', accent2: '#ff5e6c',
+    phrases: ['Тягнемося до сонечка! ☀️', 'Стань на носочки! 🦶', 'Вдих — і вгору-вгору!', 'Видих — розслабились 😌', 'Ти ростеш, як соняшник! 🌻', 'Дістань до хмаринки! ☁️']
+  }
+};
+const IDLE = ['Привіт! Я Ведмедик Топа 🐻', 'Обирай вправу — і погнали! 🚀', 'Рух — це суперсила! 💪', 'Готовий до розминки? 😄'];
+
+const state = { cur: null, running: false, end: 0, raf: 0, lastSec: null, lastPhrase: -1, stars: 0, cdTimer: null, modalTimer: null };
+
+/* ================= АУДІО ================= */
+let ctx, master, musicBus, musicMute, sfx, noiseBuf, muted = false;
+const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+
+function initAudio() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  ctx = new AC();
+  master = ctx.createGain(); master.gain.value = 0.8;
+  const comp = ctx.createDynamicsCompressor();
+  master.connect(comp); comp.connect(ctx.destination);
+  musicMute = ctx.createGain(); musicMute.gain.value = muted ? 0 : 1; musicMute.connect(master);
+  musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(musicMute);
+  sfx = ctx.createGain(); sfx.gain.value = 0.9; sfx.connect(master);
+  noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+
+function tone(freq, t, dur, type, vol, dest, opts = {}) {
+  const attack = opts.attack || 0.005;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, attack + 0.01));
+  if (opts.cutoff) {
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = opts.cutoff;
+    o.connect(f); f.connect(g);
+  } else o.connect(g);
+  g.connect(dest);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(t, dur, vol, ftype, freq, dest, q = 1) {
+  const s = ctx.createBufferSource(); s.buffer = noiseBuf;
+  const f = ctx.createBiquadFilter(); f.type = ftype; f.frequency.value = freq; f.Q.value = q;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(Math.max(vol, 0.0002), t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(dest);
+  s.start(t); s.stop(t + dur + 0.02);
+}
+function kick(t) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+  g.gain.setValueAtTime(0.9, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+  o.connect(g); g.connect(musicBus);
+  o.start(t); o.stop(t + 0.3);
+}
+
+/* Весела мелодія: C – G – Am – F */
+const ROOTS = [48, 43, 45, 41];
+const CHORDS = [[60, 64, 67], [59, 62, 67], [57, 60, 64], [57, 60, 65]];
+const MEL = [
+  72,0,76,79, 0,76,0,72, 74,0,76,0, 79,0,0,0,
+  71,0,74,79, 0,74,0,71, 72,0,74,0, 79,0,0,0,
+  72,0,76,81, 0,76,0,72, 74,0,76,0, 81,0,79,0,
+  77,0,76,74, 0,72,0,74, 76,0,79,0, 84,0,0,0
+];
+const BASS = [0,-1,-1,12, -1,-1,0,-1, 0,-1,-1,12, -1,0,12,-1];
+
+const music = { step: 0, next: 0, timer: null, bpm: 128 };
+function playStep(s, t, spb) {
+  const bar = Math.floor(s / 16) % 4, i = s % 16;
+  if (i % 4 === 0) kick(t);
+  if (i === 4 || i === 12) noise(t, 0.16, 0.35, 'bandpass', 1800, musicBus, 0.8);
+  if (i % 2 === 0) noise(t, 0.05, i % 4 === 2 ? 0.16 : 0.07, 'highpass', 7000, musicBus);
+  const b = BASS[i];
+  if (b >= 0) tone(mf(ROOTS[bar] + b), t, spb * 1.5, 'square', 0.11, musicBus, { cutoff: 700 });
+  if (i === 0) CHORDS[bar].forEach(n => tone(mf(n), t, spb * 15, 'triangle', 0.035, musicBus, { attack: 0.05 }));
+  if (i % 4 === 2) CHORDS[bar].forEach(n => tone(mf(n + 12), t, spb * 0.9, 'triangle', 0.028, musicBus));
+  const m = MEL[bar * 16 + i];
+  if (m) {
+    tone(mf(m), t, spb * 1.7, 'square', 0.085, musicBus, { cutoff: 2600 });
+    tone(mf(m + 12), t, spb * 1.2, 'sine', 0.04, musicBus);
+  }
+}
+function schedule() {
+  const spb = 60 / music.bpm / 4;
+  while (music.next < ctx.currentTime + 0.12) {
+    playStep(music.step, music.next, spb);
+    music.next += spb;
+    music.step = (music.step + 1) % 64;
+  }
+}
+function startMusic(bpm) {
+  if (!ctx) return;
+  music.bpm = bpm; music.step = 0; music.next = ctx.currentTime + 0.06;
+  clearInterval(music.timer);
+  music.timer = setInterval(schedule, 25);
+  const now = ctx.currentTime;
+  musicBus.gain.cancelScheduledValues(now);
+  musicBus.gain.setTargetAtTime(1, now, 0.05);
+}
+function stopMusic() {
+  clearInterval(music.timer); music.timer = null;
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  musicBus.gain.cancelScheduledValues(now);
+  musicBus.gain.setTargetAtTime(0, now, 0.08);
+}
+
+function beep(f, d = 0.15, v = 0.25) { if (ctx) tone(f, ctx.currentTime, d, 'sine', v, sfx); }
+function pop() {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  noise(t, 0.5, 0.3, 'lowpass', 900, sfx);
+  noise(t + 0.05, 0.6, 0.07, 'highpass', 5000, sfx);
+}
+function fanfare() {
+  if (!ctx) return;
+  const t = ctx.currentTime + 0.05;
+  [72, 76, 79].forEach((n, k) => {
+    tone(mf(n), t + k * 0.13, 0.18, 'square', 0.16, sfx, { cutoff: 3500 });
+    tone(mf(n + 12), t + k * 0.13, 0.18, 'triangle', 0.08, sfx);
+  });
+  [72, 76, 79, 84].forEach(n => {
+    tone(mf(n), t + 0.42, 1.4, 'square', 0.07, sfx, { cutoff: 3000, attack: 0.02 });
+    tone(mf(n), t + 0.42, 1.6, 'triangle', 0.1, sfx, { attack: 0.02 });
+  });
+  tone(mf(48), t + 0.42, 1.4, 'triangle', 0.25, sfx);
+  const arp = [0, 4, 7, 12, 16];
+  for (let k = 0; k < 10; k++) tone(mf(84 + arp[k % 5]), t + 0.6 + k * 0.07, 0.25, 'sine', 0.06, sfx);
+  for (let k = 0; k < 35; k++) noise(t + 0.5 + Math.random() * 1.8, 0.04, 0.12 * Math.random(), 'bandpass', 1500 + Math.random() * 2000, sfx, 1.5);
+}
+function say(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('uk'));
+    if (!v) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = v; u.lang = 'uk-UA'; u.pitch = 1.3; u.rate = 1;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ================= ІНТЕРФЕЙС ================= */
+const scene = $('#scene'), bubble = $('#bubble'), ring = $('#ring'), num = $('#timerNum');
+ring.style.strokeDasharray = RING_C;
+
+function setBear(cls) { scene.className = 'scene ' + cls; }
+function setBubble(t) {
+  bubble.textContent = t;
+  bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+}
+function setAccent(a, b) {
+  document.documentElement.style.setProperty('--accent', a);
+  document.documentElement.style.setProperty('--accent2', b);
+}
+function updateRing(rem) {
+  ring.style.strokeDashoffset = RING_C * (1 - rem / DURATION);
+  num.textContent = Math.ceil(rem);
+}
+
+let notesTimer = null;
+function startNotes() {
+  stopNotes();
+  notesTimer = setInterval(() => {
+    const n = document.createElement('span');
+    n.className = 'note';
+    n.textContent = ['🎵', '🎶', '✨', '⭐', '💫'][Math.random() * 5 | 0];
+    n.style.left = (15 + Math.random() * 70) + '%';
+    n.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px');
+    scene.appendChild(n);
+    setTimeout(() => n.remove(), 2700);
+  }, 420);
+}
+function stopNotes() { clearInterval(notesTimer); notesTimer = null; }
+
+function stopAll(resetUI) {
+  clearTimeout(state.cdTimer); clearTimeout(state.modalTimer);
+  cancelAnimationFrame(state.raf);
+  state.running = false;
+  stopMusic(); stopNotes();
+  $('#countdown').classList.remove('show');
+  num.classList.remove('urgent');
+  if (resetUI) {
+    setBear('idle');
+    setBubble(IDLE[1]);
+    setAccent('#8b6bff', '#ff7eb3');
+    updateRing(DURATION);
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    $('#stopBtn').hidden = true;
+    $('#hint').hidden = false;
+    $('#exName').textContent = 'Обери вправу 👇';
+    document.body.dataset.ex = '';
+    state.cur = null;
+  }
+}
+
+function choose(key) {
+  initAudio();
+  stopAll(false);
+  $('#modal').hidden = true;
+  const ex = EX[key];
+  state.cur = key;
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', c.dataset.ex === key));
+  setAccent(ex.accent, ex.accent2);
+  document.body.dataset.ex = key;
+  $('#exName').textContent = ex.emoji + ' ' + ex.title;
+  $('#stopBtn').hidden = false;
+  $('#hint').hidden = true;
+  setBear('ready');
+  setBubble('Приготуйся! 😃');
+  updateRing(DURATION);
+
+  const cd = $('#countdown');
+  const seq = ['3', '2', '1', 'Руш! 🚀'];
+  let k = 0;
+  const tick = () => {
+    cd.textContent = seq[k];
+    cd.classList.remove('show'); void cd.offsetWidth; cd.classList.add('show');
+    beep(k < 3 ? 660 : 990, k < 3 ? 0.15 : 0.4);
+    k++;
+    state.cdTimer = k < seq.length ? setTimeout(tick, 800) : setTimeout(() => run(ex), 650);
+  };
+  tick();
+}
+
+function run(ex) {
+  state.running = true;
+  state.end = performance.now() + DURATION * 1000;
+  state.lastSec = null; state.lastPhrase = -1;
+  setBear(ex.cls);
+  startMusic(ex.bpm);
+  startNotes();
+  state.raf = requestAnimationFrame(loop);
+}
+
+function loop() {
+  if (!state.running) return;
+  const rem = Math.max(0, (state.end - performance.now()) / 1000);
+  updateRing(rem);
+  const ex = EX[state.cur];
+  const sec = Math.ceil(rem);
+  if (sec !== state.lastSec) {
+    state.lastSec = sec;
+    if (sec <= 3 && sec > 0) { beep(880, 0.1, 0.18); num.classList.add('urgent'); }
+  }
+  if (rem <= 3.2) {
+    if (state.lastPhrase !== 99) { state.lastPhrase = 99; setBubble('Ще трішки! Ти супер! 🔥'); }
+  } else {
+    const pi = Math.floor((DURATION - rem) / 3.3);
+    if (pi !== state.lastPhrase) { state.lastPhrase = pi; setBubble(ex.phrases[pi % ex.phrases.length]); }
+  }
+  if (rem <= 0) { finish(); return; }
+  state.raf = requestAnimationFrame(loop);
+}
+
+function finish() {
+  state.running = false;
+  stopMusic(); stopNotes();
+  num.classList.remove('urgent');
+  updateRing(0);
+  setBear('happy');
+  setBubble('Ура! Ти молодчина! 🎉');
+  $('#stopBtn').hidden = true;
+  fanfare();
+  fireworks(4200);
+  say('Молодець! Ти чудово впорався!');
+  state.stars++;
+  const badge = $('#starsBadge');
+  badge.textContent = '⭐ ' + state.stars;
+  badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump');
+  state.modalTimer = setTimeout(showModal, 1100);
+}
+
+function showModal() {
+  const ex = EX[state.cur];
+  $('#modalText').textContent = `Вправу «${ex.title}» ${ex.emoji} виконано на відмінно!`;
+  $('#starRow').textContent = '⭐'.repeat(Math.min(state.stars, 10)) + (state.stars > 10 ? ' +' + (state.stars - 10) : '');
+  $('#starCount').textContent = 'Зірочок зібрано: ' + state.stars;
+  $('#modal').hidden = false;
+}
+
+/* ================= САЛЮТ ================= */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let W = 0, H = 0, parts = [], rockets = [], confetti = [], fxRaf = 0, fxUntil = 0, lastLaunch = 0;
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+function fireworks(ms) {
+  fxUntil = performance.now() + ms;
+  for (let i = 0; i < 150; i++) confetti.push({
+    x: Math.random() * W, y: -20 - Math.random() * H * 0.5,
+    vx: rand(-1, 1), vy: rand(2, 5), r: rand(0, 6.28), vr: rand(-0.2, 0.2),
+    w: rand(6, 12), h: rand(8, 16), c: `hsl(${Math.random() * 360 | 0},90%,60%)`
+  });
+  for (let i = 0; i < 3; i++) setTimeout(launch, i * 200);
+  if (!fxRaf) fxRaf = requestAnimationFrame(fxLoop);
+}
+function launch() {
+  const x = W * rand(0.15, 0.85), dist = H * rand(0.45, 0.75);
+  rockets.push({ x, y: H, vx: rand(-1.2, 1.2), vy: -Math.sqrt(2 * 0.12 * dist), hue: Math.random() * 360 | 0 });
+}
+function explode(r) {
+  pop();
+  const n = 80, ringType = Math.random() < 0.4;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n + rand(-0.05, 0.05);
+    const sp = ringType ? rand(5, 5.6) : rand(1.5, 6.5);
+    parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rand(0.011, 0.02), hue: (r.hue + rand(-25, 25) + 360) % 360, w: 2.4 });
+  }
+  for (let i = 0; i < 30; i++) {
+    const a = Math.random() * Math.PI * 2, sp = rand(0.5, 3);
+    parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rand(0.015, 0.03), hue: 50, w: 1.5, white: true });
+  }
+}
+function fxLoop() {
+  cx.clearRect(0, 0, W, H);
+  const now = performance.now();
+  if (now < fxUntil && now - lastLaunch > 380) { lastLaunch = now; launch(); }
+  cx.globalCompositeOperation = 'lighter';
+  cx.lineCap = 'round';
+  rockets = rockets.filter(r => {
+    r.x += r.vx; r.y += r.vy; r.vy += 0.12;
+    cx.strokeStyle = `hsl(${r.hue},100%,75%)`; cx.lineWidth = 3;
+    cx.beginPath(); cx.moveTo(r.x - r.vx * 3, r.y - r.vy * 3); cx.lineTo(r.x, r.y); cx.stroke();
+    if (r.vy >= -0.8) { explode(r); return false; }
+    return true;
+  });
+  parts = parts.filter(p => {
+    p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.06;
+    p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    if (p.life <= 0) return false;
+    cx.strokeStyle = p.white ? `rgba(255,250,220,${p.life})` : `hsla(${p.hue},100%,${60 + (1 - p.life) * 20}%,${p.life})`;
+    cx.lineWidth = p.w;
+    cx.beginPath(); cx.moveTo(p.x - p.vx * 3, p.y - p.vy * 3); cx.lineTo(p.x, p.y); cx.stroke();
+    return true;
+  });
+  cx.globalCompositeOperation = 'source-over';
+  confetti = confetti.filter(c => {
+    c.x += c.vx + Math.sin(c.y * 0.02); c.y += c.vy; c.r += c.vr;
+    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.r);
+    cx.fillStyle = c.c;
+    cx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h * Math.abs(Math.cos(c.r * 2)) + 1);
+    cx.restore();
+    return c.y < H + 30;
+  });
+  if (now < fxUntil || rockets.length || parts.length || confetti.length) fxRaf = requestAnimationFrame(fxLoop);
+  else { fxRaf = 0; cx.clearRect(0, 0, W, H); }
+}
+
+/* ================= ПОДІЇ ================= */
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => choose(c.dataset.ex)));
+$('#stopBtn').addEventListener('click', () => stopAll(true));
+$('#againBtn').addEventListener('click', () => { $('#modal').hidden = true; choose(state.cur); });
+$('#otherBtn').addEventListener('click', () => { $('#modal').hidden = true; stopAll(true); });
+$('#muteBtn').addEventListener('click', () => {
+  muted = !muted;
+  $('#muteBtn').textContent = muted ? '🔇 Без музики' : '🔊 Музика';
+  if (ctx) musicMute.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.05);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) $('#otherBtn').click(); });
+
+let idleI = 0;
+setInterval(() => {
+  if (scene.classList.contains('idle')) { idleI = (idleI + 1) % IDLE.length; setBubble(IDLE[idleI]); }
+}, 4500);
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+updateRing(DURATION);
+})();
+</script>
+</body>
+</html>
